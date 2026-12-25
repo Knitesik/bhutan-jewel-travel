@@ -60,7 +60,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
 		<html
-			className="scroll-pt-20 scroll-smooth motion-reduce:scroll-auto max-lg:scroll-pt-32"
+			className="scroll-pt-20 scroll-smooth motion-reduce:scroll-auto"
 			lang="en"
 			suppressHydrationWarning
 		>
