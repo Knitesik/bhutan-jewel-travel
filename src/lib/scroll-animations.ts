@@ -15,7 +15,8 @@ const START = "top 86%";
  * - `data-reveal`: the element fades up when it scrolls into view.
  * - `data-reveal-group`: its children fade up one after another.
  * - `data-parallax="8"`: the image drifts by that many percent of its height as the
- *   page scrolls past. Its parent must clip it.
+ *   page scrolls past. It is scaled up to cover the drift, so its parent needs
+ *   `overflow-hidden`; `clip-path` alone hides it but the page still scrolls sideways.
  * - `data-scroll-fade`: the element eases up and fades as its parent scrolls away.
  *
  * Nothing moves when the visitor has asked for reduced motion.

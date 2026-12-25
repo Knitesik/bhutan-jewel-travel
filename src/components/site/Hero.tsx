@@ -44,7 +44,7 @@ export default function Hero(props: PlanProps) {
 						</div>
 					</div>
 				</div>
-				<figure className="h-[min(420px,96vw)] [clip-path:polygon(0_12%,100%_0,100%_100%,0_100%)] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[47%] lg:h-auto lg:[clip-path:polygon(17%_0,100%_0,100%_100%,0_100%)]">
+				<figure className="h-[min(420px,96vw)] overflow-hidden [clip-path:polygon(0_12%,100%_0,100%_100%,0_100%)] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[47%] lg:h-auto lg:[clip-path:polygon(17%_0,100%_0,100%_100%,0_100%)]">
 					<img
 						alt="Tiger’s Nest monastery on its cliff above the Paro valley"
 						className="size-full object-cover object-[42%_22%]"
