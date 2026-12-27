@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { Button } from "#/components/ui/button";
 import { PL, places, rows, TP, ways } from "#/data/bjt";
 import { cn } from "#/lib/utils";
+import SiteLink from "./SiteLink";
 import { h2, head, lead, section, wrap } from "./styles";
 
 /** Lines the rail's first card up with the page column, however wide the window. */
@@ -69,7 +70,10 @@ export function Places() {
 			>
 				{places.map(([name, img, text, path, focus]) => (
 					<li className="flex-[0_0_min(330px,78vw)] snap-start" key={name}>
-						<a className="group grid gap-1 no-underline" href={PL + path}>
+						<SiteLink
+							className="group grid gap-1 no-underline"
+							href={PL + path}
+						>
 							<img
 								alt={name}
 								className="mb-2.5 h-102.5 w-full rounded-xl object-cover"
@@ -85,7 +89,7 @@ export function Places() {
 							<p className="text-muted-foreground max-w-[36ch] text-[15px]">
 								{text}
 							</p>
-						</a>
+						</SiteLink>
 					</li>
 				))}
 			</ul>
@@ -118,7 +122,7 @@ export function Ways() {
 					data-reveal-group
 				>
 					{ways.map(([title, img, alt, focus, path, text], i) => (
-						<a
+						<SiteLink
 							className={cn(
 								"group relative flex items-end overflow-hidden rounded-2xl text-white no-underline",
 								tileSpan(i)
@@ -147,7 +151,7 @@ export function Ways() {
 								</h3>
 								<p className="max-w-[46ch] text-[15px] text-white/90">{text}</p>
 							</div>
-						</a>
+						</SiteLink>
 					))}
 				</div>
 				<div
@@ -155,7 +159,7 @@ export function Ways() {
 					data-reveal-group
 				>
 					{rows.map(([title, text, path]) => (
-						<a
+						<SiteLink
 							className="group flex items-center justify-between gap-4 border-b py-4 font-medium no-underline"
 							href={TP + path}
 							key={title}
@@ -167,7 +171,7 @@ export function Ways() {
 								</small>
 							</span>
 							<ArrowRightIcon className="text-muted-foreground size-4.5 flex-none transition-transform group-hover:translate-x-1" />
-						</a>
+						</SiteLink>
 					))}
 				</div>
 			</div>

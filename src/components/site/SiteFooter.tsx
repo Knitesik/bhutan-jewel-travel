@@ -1,8 +1,8 @@
-import { SITE } from "#/data/bjt";
 import { useIsClient } from "#/hooks/use-is-client.ts";
 import { useTheme } from "#/lib/theme-provider.tsx";
 import { cn } from "#/lib/utils";
 import { Segmented } from "./fields";
+import SiteLink from "./SiteLink";
 import { Brand } from "./SiteNav";
 import { wrap } from "./styles";
 
@@ -10,22 +10,28 @@ const columns: [string, [string, string][]][] = [
 	[
 		"Trips",
 		[
-			["All itineraries", `${SITE}/bhutan-tour-itineraries/`],
-			["Trekking", `${SITE}/tour-packages/trekking-in-bhutan/`],
-			["Festivals", `${SITE}/tour-packages/festivals-of-bhutan/`],
-			["Car rental", `${SITE}/bhutan-rental-services/`],
+			["All itineraries", "/bhutan-tour-itineraries"],
+			["Trekking", "/tour-packages/trekking-in-bhutan"],
+			["Festivals", "/tour-packages/festivals-of-bhutan"],
+			["Car rental", "/bhutan-rental-services"],
 		],
 	],
 	[
 		"Plan",
 		[
-			["Visa", `${SITE}/bhutan-travel-visa/`],
-			[
-				"Travel requirements",
-				`${SITE}/trip-planner/bhutan-travel-requirements/`,
-			],
-			["Flights", `${SITE}/flights-to-bhutan/`],
-			["Blog", `${SITE}/blog/`],
+			["Visa", "/trip-planner/bhutan-travel-visa"],
+			["Travel requirements", "/trip-planner/bhutan-travel-requirements"],
+			["Flights", "/trip-planner/flights-to-bhutan"],
+			["Questions", "/trip-planner/bhutan-tourism-frequently-asked-questions"],
+		],
+	],
+	[
+		"Company",
+		[
+			["Our philosophy", "/home/bhutan-jewel-travel-company-philosophy"],
+			["Gallery", "/home/gallery"],
+			["Blog", "/blog"],
+			["Contact", "/contact-us"],
 		],
 	],
 	[
@@ -48,7 +54,7 @@ export default function SiteFooter() {
 			<div
 				className={cn(
 					wrap,
-					"grid grid-cols-2 gap-8 pt-14 pb-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]"
+					"grid grid-cols-2 gap-8 pt-14 pb-10 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]"
 				)}
 				data-reveal-group
 			>
@@ -64,12 +70,12 @@ export default function SiteFooter() {
 						<ul>
 							{links.map(([label, href]) => (
 								<li key={label}>
-									<a
+									<SiteLink
 										className="text-muted-foreground hover:text-foreground block py-1.5 text-[15px] no-underline"
 										href={href}
 									>
 										{label}
-									</a>
+									</SiteLink>
 								</li>
 							))}
 						</ul>
@@ -100,7 +106,7 @@ export default function SiteFooter() {
 						value={theme || "system"}
 					/>
 				</div>
-			)}{" "}
+			)}
 		</footer>
 	);
 }

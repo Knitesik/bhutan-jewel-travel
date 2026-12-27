@@ -1,6 +1,7 @@
-import { bars, months, monthText, SITE } from "#/data/bjt";
+import { bars, months, monthText } from "#/data/bjt";
 import { cn } from "#/lib/utils";
 import type { PlanProps } from "./fields";
+import SiteLink from "./SiteLink";
 import { h2, head, lead, section, wrap } from "./styles";
 
 const barColor: Record<string, string> = {
@@ -73,12 +74,12 @@ export default function Seasons({ plan, update }: PlanProps) {
 						</p>
 						<p className="text-muted-foreground text-sm">
 							Festival dates follow the lunar calendar and move each year.{" "}
-							<a
+							<SiteLink
 								className="underline"
-								href={`${SITE}/trip-planner/bhutan-festivals/`}
+								href="/trip-planner/bhutan-festivals"
 							>
 								Check the festival dates
-							</a>
+							</SiteLink>
 						</p>
 					</div>
 					<img

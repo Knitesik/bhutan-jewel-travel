@@ -1,28 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { About, Faq } from "#/components/site/AboutFaq";
 import Costs from "#/components/site/Costs";
 import Enquire from "#/components/site/Enquire";
 import Hero from "#/components/site/Hero";
+import Journal from "#/components/site/Journal";
 import { Places, Ways } from "#/components/site/Places";
-import SearchPalette from "#/components/site/SearchPalette";
 import Seasons from "#/components/site/Seasons";
-import SiteFooter from "#/components/site/SiteFooter";
-import SiteNav from "#/components/site/SiteNav";
 import Tours from "#/components/site/Tours";
 import type { PlanState } from "#/data/bjt";
 import { findTour, initialPlan } from "#/data/bjt";
 import { useScrollAnimations } from "#/lib/scroll-animations";
-import { useTheme } from "#/lib/theme-provider.tsx";
+import { latestPostsQuery } from "#/lib/wp/api";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({
+	// The blog teaser is optional; the page renders without it.
+	loader: ({ context }) =>
+		context.queryClient
+			.ensureQueryData(latestPostsQuery(3))
+			.catch(() => undefined),
+	component: Home,
+});
 
 function Home() {
 	const [plan, setPlan] = useState<PlanState>(initialPlan);
 	const [animKey, setAnimKey] = useState(0);
-	const [searching, setSearching] = useState(false);
-	const theme = useTheme();
-	const scope = useRef<HTMLDivElement>(null);
+	const scope = useRef<HTMLElement>(null);
 	useScrollAnimations(scope);
 
 	const update = useCallback(
@@ -36,40 +39,20 @@ function Home() {
 	}, []);
 	const drawRoute = useCallback(() => setAnimKey((k) => k || 1), []);
 
-	useEffect(() => {
-		const onKey = (e: KeyboardEvent) => {
-			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-				e.preventDefault();
-				setSearching((v) => !v);
-			}
-		};
-		addEventListener("keydown", onKey);
-		return () => removeEventListener("keydown", onKey);
-	}, []);
-
 	const planProps = { plan, update, pickTour };
 
 	return (
-		<div ref={scope}>
-			<SiteNav
-				dark={theme.theme === "dark"}
-				onSearch={() => setSearching(true)}
-			/>
+		<main ref={scope}>
 			<Hero {...planProps} />
 			<Tours {...planProps} animKey={animKey} onSeen={drawRoute} />
 			<Places />
 			<Ways />
 			<Seasons {...planProps} />
 			<Costs {...planProps} />
+			<Journal />
 			<About />
 			<Faq />
 			<Enquire {...planProps} />
-			<SiteFooter onTheme={theme.set} theme={theme.want} />
-			<SearchPalette
-				onOpenChange={setSearching}
-				onPickTour={pickTour}
-				open={searching}
-			/>
-		</div>
+		</main>
 	);
 }

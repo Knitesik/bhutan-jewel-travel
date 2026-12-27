@@ -5,12 +5,13 @@ import { useOnScrolledIntoView } from "#/lib/scroll-animations";
 import { cn } from "#/lib/utils";
 import AltitudeProfile from "./AltitudeProfile";
 import type { PlanProps } from "./fields";
+import SiteLink from "./SiteLink";
 import { h2, h3, head, lead, section, wrap } from "./styles";
 
 const more = [
-	["8 nights with Haa Valley", "bhutan-tour-8-nights-with-haa-valley/"],
-	["Buddhist dharma tour", "buddhist-dharma-package/"],
-	["Bhutanese farmers’ daily life", "bhutanese-farmers-daily-life-tour/"],
+	["8 nights with Haa Valley", "/bhutan-tour-8-nights-with-haa-valley"],
+	["Buddhist dharma tour", "/buddhist-dharma-package"],
+	["Bhutanese farmers’ daily life", "/bhutanese-farmers-daily-life-tour"],
 ];
 
 const included = [
@@ -166,9 +167,9 @@ export default function Tours({
 						<p className="text-muted-foreground mt-3.5 text-sm">
 							Altitudes are approximate. Any route can be shortened, extended or
 							rearranged.{" "}
-							<a className="underline" href={IT + tour.url}>
+							<SiteLink className="underline" href={IT + tour.url}>
 								Read the full itinerary
-							</a>
+							</SiteLink>
 						</p>
 					</div>
 				</div>
@@ -185,13 +186,13 @@ export default function Tours({
 				>
 					<span className="text-muted-foreground mr-2">More itineraries</span>
 					{more.map(([name, path]) => (
-						<a
+						<SiteLink
 							className={buttonVariants({ variant: "outline", size: "lg" })}
 							href={IT + path}
 							key={path}
 						>
 							{name}
-						</a>
+						</SiteLink>
 					))}
 				</div>
 			</div>

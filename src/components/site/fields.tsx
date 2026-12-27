@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Input } from "#/components/ui/input";
 import {
 	NativeSelect,
@@ -6,13 +6,33 @@ import {
 } from "#/components/ui/native-select";
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group";
 import type { PlanState } from "#/data/bjt";
-import { months, tourLabel, tours } from "#/data/bjt";
+import { findTour, initialPlan, months, tourLabel, tours } from "#/data/bjt";
 import { cn } from "#/lib/utils";
 
 export interface PlanProps {
 	pickTour: (id: string) => void;
 	plan: PlanState;
 	update: (patch: Partial<PlanState>) => void;
+}
+
+/** Trip details shared by the forms on a page, starting from `tourId` if given. */
+export function usePlan(tourId?: string): PlanProps {
+	const [plan, setPlan] = useState<PlanState>(() => {
+		if (!tourId) {
+			return initialPlan;
+		}
+		const t = findTour(tourId);
+		return { ...initialPlan, tour: t.id, day: t.sel, nights: t.n };
+	});
+	const update = useCallback(
+		(patch: Partial<PlanState>) => setPlan((s) => ({ ...s, ...patch })),
+		[]
+	);
+	const pickTour = useCallback((id: string) => {
+		const t = findTour(id);
+		setPlan((s) => ({ ...s, tour: t.id, day: t.sel, nights: t.n }));
+	}, []);
+	return { plan, update, pickTour };
 }
 
 export function TourSelect({ id, plan, pickTour }: PlanProps & { id: string }) {

@@ -1,7 +1,7 @@
 export const SITE = "https://bhutanjeweltravel.bt";
-export const IT = `${SITE}/bhutan-tour-itineraries/`;
-export const PL = `${SITE}/places-to-visit-in-bhutan/`;
-export const TP = `${SITE}/tour-packages/`;
+export const IT = "/bhutan-tour-itineraries";
+export const PL = "/places-to-visit-in-bhutan";
+export const TP = "/tour-packages";
 export const WHATSAPP = "https://wa.me/97517116808";
 export const EMAIL = "bookings@bhutanjeweltravel.bt";
 
@@ -41,7 +41,7 @@ export const tours: Tour[] = [
 		name: "Paro and Thimphu",
 		sub: "The essentials without long drives. Good if you only have a few days.",
 		img: "taktsang",
-		url: "bhutan-4-nights-and-5-days/",
+		url: "/bhutan-4-nights-and-5-days",
 		sel: 1,
 		days: [
 			[
@@ -73,7 +73,7 @@ export const tours: Tour[] = [
 		name: "Thimphu, Punakha and Paro",
 		sub: "More ground in the same time. Expect a full schedule and longer drives.",
 		img: "punakha",
-		url: "bhutan-tour-4-nights-with-punakha/",
+		url: "/bhutan-tour-4-nights-with-punakha",
 		sel: 1,
 		days: [
 			[
@@ -105,7 +105,7 @@ export const tours: Tour[] = [
 		name: "Paro, Haa and Thimphu",
 		sub: "Crosses Chele La into a quiet valley that opened to visitors more recently.",
 		img: "haa",
-		url: "bhutan-5-nights-tour-with-haa-valley/",
+		url: "/bhutan-5-nights-tour-with-haa-valley",
 		sel: 2,
 		days: [
 			[
@@ -142,7 +142,7 @@ export const tours: Tour[] = [
 		name: "Bhutan Happiness Tour",
 		sub: "Western Bhutan at an easy pace, with a night in the valley of the cranes.",
 		img: "phobjikha",
-		url: "bhutan-happiness-tour-of-8-nights-and-9-days/",
+		url: "/bhutan-happiness-tour-of-8-nights-and-9-days",
 		sel: 3,
 		days: [
 			["Land in Paro", "A gentle first day to get used to the altitude.", [P]],
@@ -190,7 +190,7 @@ export const tours: Tour[] = [
 		name: "Kingdom in the Cloud",
 		sub: "West to the centre, with three nights in Bumthang, the spiritual heartland.",
 		img: "buckwheat",
-		url: "kingdom-in-the-cloud-tour-10-nights/",
+		url: "/kingdom-in-the-cloud-tour-10-nights",
 		sel: 6,
 		days: [
 			[
@@ -244,7 +244,7 @@ export const tours: Tour[] = [
 		name: "Grand tour to Bumthang",
 		sub: "The full loop, with time in each valley and Phobjikha on the way back.",
 		img: "trongsa",
-		url: "bhutan-11-nights/",
+		url: "/bhutan-11-nights",
 		sel: 5,
 		days: [
 			["Land in Paro", "Settle in and see the town.", [P]],
@@ -291,35 +291,35 @@ export const places: [string, string, string, string, string][] = [
 		"Haa",
 		"haa",
 		"A quiet western valley over Chele La, with twin white and black temples.",
-		"haa/",
+		"/haa",
 		"50% 50%",
 	],
 	[
 		"Paro",
 		"paro",
 		"Rice terraces, the airport, and the trail to Tiger’s Nest.",
-		"paro/",
+		"/paro",
 		"30% 50%",
 	],
 	[
 		"Thimphu",
 		"buddha",
 		"The capital. No traffic lights, one very large Buddha.",
-		"thimphu/",
+		"/thimphu",
 		"72% 50%",
 	],
 	[
 		"Laya and Gasa",
 		"jumolhari",
 		"High country of nomads, yaks and snow peaks, reached on foot.",
-		"laya-and-gasa/",
+		"/laya-and-gasa",
 		"45% 50%",
 	],
 	[
 		"Punakha",
 		"punakha",
 		"The old winter capital, where two rivers meet below the dzong.",
-		"punakha/",
+		"/punakha",
 		"55% 50%",
 	],
 	[
@@ -333,28 +333,28 @@ export const places: [string, string, string, string, string][] = [
 		"Trongsa",
 		"trongsa",
 		"A long fortress on a ridge, the ancestral seat of the monarchy.",
-		"trongsa/",
+		"/trongsa",
 		"70% 50%",
 	],
 	[
 		"Bumthang",
 		"bumthang",
 		"Four valleys of old temples, honey, cheese and yathra wool.",
-		"bumthang/",
+		"/bumthang",
 		"55% 50%",
 	],
 	[
 		"Mongar and Lhuentse",
 		"weaving",
 		"The far east, known for the silk weavers of Khoma.",
-		"mongar-and-lhuentse/",
+		"/mongar-and-lhuentse",
 		"62% 50%",
 	],
 	[
 		"Trashigang and Trashiyangtse",
 		"butterfly",
 		"The furthest corner, and home to Bhutan’s national butterfly.",
-		"trashigang-and-trashiyangtse/",
+		"/trashigang-and-trashiyangtse",
 		"62% 50%",
 	],
 ];
@@ -366,7 +366,7 @@ export const ways: [string, string, string, string, string, string][] = [
 		"festival",
 		"Masked dancer at a tshechu festival",
 		"22% 40%",
-		"festivals-of-bhutan/",
+		"/festivals-of-bhutan",
 		"Tshechus fill the dzong courtyards with masked dances, and whole valleys turn up in their best clothes. Four nights is enough for Paro or Thimphu.",
 	],
 	[
@@ -374,7 +374,7 @@ export const ways: [string, string, string, string, string, string][] = [
 		"lake",
 		"Lake below snow peaks on the Jomolhari trek",
 		"50% 50%",
-		"trekking-in-bhutan/",
+		"/trekking-in-bhutan",
 		"Easy, moderate and hard routes, with tents, hot meals and a trained trekking guide.",
 	],
 	[
@@ -382,7 +382,7 @@ export const ways: [string, string, string, string, string, string][] = [
 		"dochula",
 		"Prayer flags above the stupas at Dochula pass",
 		"50% 25%",
-		"leisure-and-cultural-tours/",
+		"/leisure-and-cultural-tours",
 		"Temples, markets, passes strung with prayer flags, and unhurried days between them.",
 	],
 	[
@@ -390,7 +390,7 @@ export const ways: [string, string, string, string, string, string][] = [
 		"laya",
 		"Women in Layap hats at the highland festival",
 		"50% 70%",
-		"women-only-bhutan-tour/",
+		"/women-only-bhutan-tour",
 		"Travel in all-women company with a local woman as guide. Hot stone baths, hikes and a night camping.",
 	],
 	[
@@ -398,7 +398,7 @@ export const ways: [string, string, string, string, string, string][] = [
 		"yaks",
 		"Herders feeding yaks near Lingshi",
 		"50% 75%",
-		"adventure/",
+		"/adventure",
 		"Hiking, cycling, motorbiking and river rafting.",
 	],
 ];
@@ -408,24 +408,24 @@ export const rows: [string, string, string][] = [
 	[
 		"Wellness and traditional medicine",
 		"Hot stone baths, herbal treatment and rest",
-		"traditional-medical-treatment/",
+		"/traditional-medical-treatment",
 	],
-	["Weddings", "A Bhutanese ceremony, planned with you", "wedding-in-bhutan/"],
+	["Weddings", "A Bhutanese ceremony, planned with you", "/wedding-in-bhutan"],
 	[
 		"Flâneur tourism",
 		"Wander slowly, with no fixed plan",
-		"flaneur-tourism-in-bhutan",
+		"/flaneur-tourism-in-bhutan",
 	],
-	["Long-term stays", "Weeks or months in one place", "long-term-stays/"],
+	["Long-term stays", "Weeks or months in one place", "/long-term-stays"],
 	[
 		"Travelling from India",
 		"Permits, routes and fees for Indian nationals",
-		"indian-nationals/",
+		"/indian-nationals",
 	],
 	[
 		"International competitions",
 		"Travel arrangements for sporting events",
-		"international-competition/",
+		"/international-competition",
 	],
 ];
 

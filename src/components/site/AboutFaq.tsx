@@ -5,8 +5,9 @@ import {
 	AccordionTrigger,
 } from "#/components/ui/accordion";
 import { buttonVariants } from "#/components/ui/button";
-import { SITE, WHATSAPP } from "#/data/bjt";
+import { WHATSAPP } from "#/data/bjt";
 import { cn } from "#/lib/utils";
+import SiteLink from "./SiteLink";
 import { h2, head, lead, section, wrap } from "./styles";
 
 const faqs = [
@@ -75,12 +76,12 @@ export function About() {
 							</dd>
 						</dl>
 						<div>
-							<a
+							<SiteLink
 								className={buttonVariants({ variant: "outline", size: "lg" })}
-								href={`${SITE}/home/bhutan-jewel-travel-company-philosophy/`}
+								href="/home/bhutan-jewel-travel-company-philosophy"
 							>
 								Read our philosophy
-							</a>
+							</SiteLink>
 						</div>
 					</div>
 				</div>
