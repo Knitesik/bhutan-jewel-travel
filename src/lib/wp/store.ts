@@ -3,6 +3,7 @@
 // Server only: imported from server function handlers in ./api.ts and the
 // startup plugin in ./warm.ts.
 
+import { getRequest } from "@tanstack/react-start/server";
 import { parse } from "node-html-parser";
 import type { Block, Img } from "./clean";
 import { cleanContent } from "./clean";
@@ -324,47 +325,81 @@ async function build(): Promise<Store> {
 	return { ...s, docs };
 }
 
-interface Slot<T> {
-	at: number;
-	/** The last value that loaded, once one has. */
-	ready?: T;
-	value: Promise<T>;
+const ignore = () => undefined;
+
+type Req = Request & { waitUntil?: (promise: Promise<unknown>) => void };
+
+/** The request being handled, if there is one (there isn't at startup). */
+function currentRequest(): Req | undefined {
+	try {
+		return getRequest();
+	} catch {
+		return undefined;
+	}
 }
 
-/** Keeps what load returns, and loads it again in the background once it is older than TTL. */
+/** How long a load started by another request counts as still on its way. */
+const GRACE = 30 * 1000;
+
+/**
+ * Keeps what load returns, and loads it again in the background once it is
+ * older than TTL.
+ *
+ * Only finished values are shared between requests. Cloudflare Workers can't
+ * hand a promise from one request to another, so a request that finds nothing
+ * loaded starts its own load (sharing it only with itself), and every load is
+ * passed to waitUntil so it finishes after the response is sent.
+ */
 function cached<T>(load: () => Promise<T>) {
-	let slot: Slot<T> | null = null;
-	const get = () => {
-		const now = Date.now();
-		if (!slot) {
-			const value = load();
-			const mine: Slot<T> = { at: now, value };
-			slot = mine;
-			value.then(
-				(v) => {
-					mine.ready = v;
-				},
-				() => {
-					if (slot === mine) {
-						slot = null;
-					}
-				}
-			);
-		} else if (now - slot.at > TTL && slot.ready !== undefined) {
-			const last = slot;
-			const fresh = load();
-			slot = { ...last, at: now };
-			fresh.then(
-				(v) => {
-					slot = { at: Date.now(), ready: v, value: fresh };
-				},
-				// Keep serving the last good copy if WordPress is down.
-				() => undefined
-			);
+	let ready: { at: number; value: T } | undefined;
+	let startedAt = 0;
+	let inflight: { owner?: Req; value: Promise<T> } | undefined;
+
+	const start = () => {
+		const owner = currentRequest();
+		if (inflight && inflight.owner === owner) {
+			return inflight.value;
 		}
-		return slot.value;
+		startedAt = Date.now();
+		const value = load();
+		const mine = { owner, value };
+		inflight = mine;
+		const settled = value.then(
+			(v) => {
+				ready = { at: Date.now(), value: v };
+			},
+			// Keep serving the last good copy if WordPress is down.
+			ignore
+		);
+		settled.finally(() => {
+			if (inflight === mine) {
+				inflight = undefined;
+			}
+		});
+		owner?.waitUntil?.(settled);
+		return value;
 	};
-	get.ready = () => slot?.ready;
+
+	const get = (): Promise<T> => {
+		if (!ready) {
+			return start();
+		}
+		if (Date.now() - ready.at > TTL) {
+			// Count the old copy as fresh while this one loads, so other requests
+			// don't start loads of their own.
+			ready.at = Date.now();
+			start().catch(ignore);
+		}
+		return Promise.resolve(ready.value);
+	};
+	get.ready = () => ready?.value;
+	/** Starts a load nobody waits for, unless one began recently. */
+	get.background = () => {
+		if (!ready && Date.now() - startedAt < GRACE) {
+			return;
+		}
+		get().catch(ignore);
+	};
 	return get;
 }
 
@@ -375,31 +410,36 @@ function caches() {
 		/** Every page's title and place, which loads in about half the time. */
 		index: cached(buildIndex),
 		/** Single pages, fetched one by one until the full site has loaded. */
-		singles: new Map<string, () => Promise<Resolved>>(),
+		singles: new Map<string, ReturnType<typeof cached<Resolved>>>(),
 	};
 }
 
 // The build bundles this module twice, once for the startup plugin and once
 // for the app, so in production both share one copy through globalThis. Dev
-// keeps it per module so edits to the cleaning code show on reload.
+// keeps it per module so edits to the cleaning code show on reload. Made on
+// first use rather than on import, as Workers allow no I/O outside a request.
 const shared = globalThis as { __bjtCms?: ReturnType<typeof caches> };
-if (process.env.NODE_ENV === "production") {
-	shared.__bjtCms ??= caches();
+let local: ReturnType<typeof caches> | undefined;
+function cms() {
+	if (process.env.NODE_ENV === "production") {
+		shared.__bjtCms ??= caches();
+		return shared.__bjtCms;
+	}
+	local ??= caches();
+	return local;
 }
-const { site, index, singles } = shared.__bjtCms ?? caches();
-
-const ignore = () => undefined;
 
 /**
  * Loads the full site, or refreshes it once stale. The first load waits for
  * the light index, so the two don't slow each other down at WordPress.
  */
 function loadSite() {
+	const { site, index } = cms();
 	if (site.ready()) {
-		site().catch(ignore);
+		site.background();
 		return;
 	}
-	index().then(site, site).catch(ignore);
+	index().then(site.background, site.background).catch(ignore);
 }
 
 /** Starts loading the CMS, so the first visitor doesn't wait for it. */
@@ -408,6 +448,7 @@ export const warm = loadSite;
 /** The full site once it has loaded, otherwise the light index. */
 function current() {
 	loadSite();
+	const { site, index } = cms();
 	return site.ready() ?? index();
 }
 
@@ -445,7 +486,7 @@ async function resolveOne(path: string) {
 			)
 		)
 	).then((found) => found.flat());
-	const s = await index();
+	const s = await cms().index();
 	return resolveIn(s, path, async (to) => {
 		const e = s.byPath.get(to);
 		if (!e) {
@@ -460,6 +501,7 @@ async function resolveOne(path: string) {
 }
 
 export function resolve(path: string): Promise<Resolved> {
+	const { site, singles } = cms();
 	const s = site.ready();
 	loadSite();
 	if (s) {
